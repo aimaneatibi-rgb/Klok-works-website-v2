@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aanbrengen · Verdien levenslang mee · KLOK Works</title>
+<meta name="description" content="Ken jij iemand voor een vacature? Verdien een maandelijkse bonus zolang het contract loopt. Levenslang passief inkomen via aanbrengen op KLOK.">
+<meta name="keywords" content="aanbrengen, referral, bonus, passief inkomen, klok works, vacatures">
+<link rel="canonical" href="https://klok.works/aanbrengen.html">
+
+<meta property="og:title" content="Aanbrengen · KLOK Works">
+<meta property="og:description" content="Ken jij iemand voor een vacature? Verdien een maandelijkse bonus zolang het contract loopt.">
+<meta property="og:url" content="https://klok.works/aanbrengen.html">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0A0A0A;
+  --ink-soft: #1C1917;
+  --lime: #D9FF3E;
+  --lime-dark: #B8DD24;
+  --paper: #FAFAF9;
+  --cream: #F5F1EA;
+  --stone-700: #44403C;
+  --stone-500: #78716C;
+  --stone-400: #A8A29E;
+  --stone-300: #D6D3D1;
+  --stone-200: #E7E5E4;
+  --stone-100: #F5F5F4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+.serif { font-family: 'Fraunces', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ============ NAV ============ */
+.nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--stone-200);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: baseline;
+}
+.logo .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  margin-left: 3px;
+  transform: translateY(-2px);
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--lime-dark); }
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--ink-soft); }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 100px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -150px;
+  width: 700px;
+  height: 700px;
+  background: var(--lime);
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(140px);
+  transform: translateY(-50%);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--lime-dark);
+  font-weight: 500;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 80px);
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  margin: 12px 0 16px;
+}
+.hero h1 em { color: var(--lime); font-style: italic; }
+.hero p.lead {
+  font-size: 19px;
+  color: var(--stone-300);
+  max-width: 640px;
+  line-height: 1.55;
+  margin-bottom: 32px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  max-width: 700px;
+}
+@media (max-width: 600px) {
+  .hero-stats { grid-template-columns: 1fr; gap: 16px; }
+}
+.hero-stat .num {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hero-stat .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--stone-500);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 8px;
+}
+
+/* ============ CONTAINER ============ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+/* ============ SECTION HEAD ============ */
+.section-head {
+  text-align: center;
+  margin-bottom: 56px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.section-head .eyebrow {
+  color: var(--stone-500);
+}
+.section-head h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 12px 0 16px;
+}
+.section-head h2 em { font-style: italic; color: var(--stone-500); }
+.section-head p {
+  font-size: 16px;
+  color: var(--stone-700);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ============ STEPS ============ */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 64px;
+}
+@media (max-width: 768px) {
+  .steps { grid-template-columns: 1fr; }
+}
+.step {
+  background: var(--paper);
+  border: 1px solid var(--stone-200);
+  border-radius: 12px;
+  padding: 32px 28px;
+  position: relative;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 80px;
+  font-weight: 500;
+  color: var(--lime-dark);
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  margin-bottom: 12px;
+}
+.step h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.step p {
+  font-size: 14px;
+  color: var(--stone-700);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.step-detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--stone-100);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--stone-500);
+  line-height: 1.5;
+}
+
+/* ============ EXAMPLE BLOCK ============ */
+.example-section {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 56px 40px;
+  margin: 0 auto 64px;
+  position: relative;
+  overflow: hidden;
+}
+.example-section::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: var(--lime);
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(100px);
+}
+.example-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.example-section h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.example-section h2 em { color: var(--lime); font-style: italic; }
+.example-section p.lead {
+  text-align: center;
+  color: var(--stone-300);
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+.calc-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 20px;
+}
+.calc-card .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--stone-400);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.calc-card .value {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.calc-result {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.calc-result .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.calc-result .value {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.calc-result .note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+/* ============ COMPARISON ============ */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 64px;
+}
+@media (max-width: 600px) {
+  .compare { grid-template-columns: 1fr; }
+}
+.compare-card {
+  padding: 32px 28px;
+  border-radius: 12px;
+}
+.compare-card.bad {
+  background: var(--paper);
+  border: 1px solid var(--stone-200);
+}
+.compare-card.good {
+  background: var(--ink);
+  color: var(--paper);
+}
+.compare-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.compare-card.bad .compare-label { color: var(--stone-500); }
+.compare-card.good .compare-label { color: var(--lime-dark); }
+.compare-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.compare-card ul {
+  list-style: none;
+}
+.compare-card li {
+  padding: 6px 0 6px 28px;
+  position: relative;
+  font-size: 14px;
+}
+.compare-card.bad li::before {
+  content: '✗';
+  position: absolute;
+  left: 0;
+  color: var(--stone-400);
+  font-weight: 700;
+  font-size: 16px;
+}
+.compare-card.good li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--lime);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ============ FAQ ============ */
+.faq {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--paper);
+  border: 1px solid var(--stone-200);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 18px 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.15s;
+}
+.faq-q:hover { background: var(--cream); }
+.faq-q::after {
+  content: '+';
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--lime-dark);
+  font-size: 24px;
+  font-weight: 400;
+  transition: transform 0.2s;
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s;
+  font-size: 14px;
+  color: var(--stone-700);
+  line-height: 1.7;
+}
+.faq-item.open .faq-a {
+  padding: 0 24px 20px;
+  max-height: 400px;
+}
+
+/* ============ CTA ============ */
+.cta-section {
+  background: var(--lime);
+  border-radius: 16px;
+  padding: 64px 40px;
+  text-align: center;
+  margin: 64px auto 0;
+}
+.cta-section h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.cta-section h2 em { font-style: italic; }
+.cta-section p {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-primary:hover { background: var(--ink-soft); }
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px 24px;
+  text-align: center;
+  margin-top: 80px;
+}
+.footer .logo { color: var(--paper); margin-bottom: 16px; }
+.footer-text { color: var(--stone-400); font-size: 14px; }
+.footer-links {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.footer-links a { color: var(--stone-400); }
+.footer-links a:hover { color: var(--lime); }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="/werkgevers.html">Voor werkgevers</a>
+      <a href="/werknemers.html">Voor werknemers</a>
+      <a href="/vacatures.html">Vacatures</a>
+      <a href="/aanbrengen.html" style="color: var(--lime-dark);">Aanbrengen</a>
+    </div>
+    <a href="https://app.klok.works/login" class="nav-cta">Inloggen</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">— LEVENSLANG VERDIENEN ZONDER ZELF TE WERKEN</span>
+    <h1>Ken jij iemand?<br><em>Verdien levenslang mee.</em></h1>
+    <p class="lead">Breng iemand aan voor een shift of vaste vacature en ontvang een bonus zolang die persoon werkt. Bij shifts: €1 per gewerkt uur. Bij vaste banen: maandelijks zolang het contract loopt. Levenslang.</p>
+    
+    <a href="/vacatures.html" style="background: var(--lime); color: var(--ink); padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; display: inline-block;">Bekijk openstaande vacatures →</a>
+    
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">€1<span style="font-size: 0.6em;">/u</span></div>
+        <div class="lbl">Per gewerkt uur · shifts</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">€100<span style="font-size: 0.6em;">+</span></div>
+        <div class="lbl">Per maand · vaste banen</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">∞</div>
+        <div class="lbl">Aantal aanbrengingen</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONTAINER ============ -->
+<main class="container">
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="section-head">
+    <span class="eyebrow">— ZO WERKT HET</span>
+    <h2>Drie stappen.<br><em>Levenslang verdienen.</em></h2>
+    <p>Geen ingewikkelde voorwaarden. Geen verplichtingen. Geen kleine lettertjes.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Maak een KLOK account</h3>
+      <p>Gratis aanmelden in 2 minuten. Email bevestigen, profiel invullen, klaar. Je krijgt een persoonlijke aanbreng-link.</p>
+      <div class="step-detail">
+        Voorbeeld: klok.works/aanbreng/sara-m<br>
+        Deel deze waar je wilt — Whatsapp, Insta, op een feestje.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Iemand schrijft zich in via jouw link</h3>
+      <p>Wanneer iemand op jouw aanbreng-link klikt en zich registreert bij KLOK, wordt jij automatisch hun aanbrenger. Levenslange koppeling — kan niet meer ongedaan.</p>
+      <div class="step-detail">
+        Geen limiet aan hoeveel mensen je aanbrengt.<br>
+        Je hoeft niet zelf te werken via KLOK.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Zij krijgen een vaste baan via KLOK</h3>
+      <p>Zodra de persoon die jij hebt aangebracht een vaste baan vindt via KLOK, krijg je een maandelijkse bonus zolang het contract loopt. Automatisch op je rekening.</p>
+      <div class="step-detail">
+        Standaard: €100/mnd × contractmaanden<br>
+        Schaarse profielen: tot €300/mnd × contract
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWEE INKOMENS-STROMEN ============ -->
+<section style="margin-bottom: 64px;">
+  <div class="section-head">
+    <span class="eyebrow">— TWEE MANIEREN OM TE VERDIENEN</span>
+    <h2>Shifts <em>én</em> vaste banen.<br>Allebei levenslang bonus.</h2>
+    <p>Het maakt niet uit of je iemand aanbrengt voor een losse shift of een vaste baan. In beide gevallen krijg je een bonus — alleen verschilt de uitbetaling.</p>
+  </div>
+
+  <div class="compare">
+    <!-- Shifts -->
+    <div class="compare-card good" style="background: var(--ink-soft);">
+      <div class="compare-label" style="color: var(--lime-dark);">— SHIFTS · LOSSE WERKDAGEN</div>
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 8px;">€1 per gewerkt uur</h3>
+      <p style="color: var(--stone-300); font-size: 14px; margin-bottom: 16px; line-height: 1.5;">Als jouw aangebrachte persoon een shift werkt, krijg jij €1 voor elk gewerkt uur. Levenslang. Hoe meer ze werken, hoe meer jij verdient.</p>
+      <ul style="list-style: none;">
+        <li style="padding: 6px 0 6px 28px; position: relative; font-size: 14px;">
+          <span style="position: absolute; left: 0; color: var(--lime); font-weight: 700;">✓</span>
+          Persoon werkt 100 uur/maand → jij krijgt €100/maand
+        </li>
+        <li style="padding: 6px 0 6px 28px; position: relative; font-size: 14px;">
+          <span style="position: absolute; left: 0; color: var(--lime); font-weight: 700;">✓</span>
+          Geen contract nodig — werkt voor elke shift
+        </li>
+        <li style="padding: 6px 0 6px 28px; position: relative; font-size: 14px;">
+          <span style="position: absolute; left: 0; color: var(--lime); font-weight: 700;">✓</span>
+          Werkgever betaalt €1/u extra apart van platformfee
+        </li>
+        <li style="padding: 6px 0 6px 28px; position: relative; font-size: 14px;">
+          <span style="position: absolute; left: 0; color: var(--lime); font-weight: 700;">✓</span>
+          Maandelijks uitbetaald op je rekening
+        </li>
+      </ul>
+    </div>
+
+    <!-- Vaste banen -->
+    <div class="compare-card good">
+      <div class="compare-label">— VASTE BANEN · CONTRACT</div>
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 8px;">€100+ per maand</h3>
+      <p style="color: var(--stone-300); font-size: 14px; margin-bottom: 16px; line-height: 1.5;">Bij een vaste baan ontvang je een maandelijkse bonus zolang het contract loopt. Bij schaarse profielen kan de werkgever dit verhogen tot €300/maand of meer.</p>
+      <ul>
+        <li>Standaard: €100/mnd × contractmaanden</li>
+        <li>Schaars profiel: tot €300/mnd of meer</li>
+        <li>Bij 24-mnd contract: tot €7.200 totaal</li>
+        <li>Maandelijks automatisch uitbetaald</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE / CALCULATOR ============ -->
+<section class="example-section">
+  <div class="example-inner">
+    <span class="eyebrow" style="text-align: center; display: block;">— REKENVOORBEELD</span>
+    <h2 style="margin-top: 12px;">Sara brengt Lisa aan.<br><em>Lisa krijgt baan bij Diakonessenhuis.</em></h2>
+    <p class="lead">Een verpleegkundige IC vacature met €300/mnd premie en 24 maanden contract.</p>
+
+    <div class="calc-grid">
+      <div class="calc-card">
+        <div class="label">— BONUS PER MAAND</div>
+        <div class="value">€ 300</div>
+      </div>
+      <div class="calc-card">
+        <div class="label">— CONTRACT DUUR</div>
+        <div class="value">24 maanden</div>
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="label">— TOTAAL VOOR SARA</div>
+      <div class="value">€ 7.200</div>
+      <div class="note">€300/mnd × 24 maanden — automatisch maandelijks uitbetaald</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section>
+  <div class="section-head">
+    <span class="eyebrow">— EERLIJK VERGELIJKEN</span>
+    <h2>Geen kleine lettertjes.<br><em>Wel eerlijk delen.</em></h2>
+    <p>Wij geloven dat wie het netwerk laat groeien, mee mag verdienen. Zo zit het verschil tussen een typisch referral-programma en KLOK.</p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-card bad">
+      <div class="compare-label">— GEMIDDELD REFERRAL-SYSTEEM</div>
+      <h3>Eenmalige bonus, dan klaar</h3>
+      <ul>
+        <li>Eenmalige bonus van €50-€200 bij plaatsing</li>
+        <li>Vaak alleen voor "actieve" werknemers</li>
+        <li>Voorwaarden, wachttijd, complex</li>
+        <li>Stopt zodra plaatsing is gedaan</li>
+        <li>Kan worden ingetrokken bij vroege uitdiensttreding</li>
+      </ul>
+    </div>
+
+    <div class="compare-card good">
+      <div class="compare-label">— KLOK AANBRENG-BONUS</div>
+      <h3>Maandelijks, zolang contract loopt</h3>
+      <ul>
+        <li>€100-€300/maand × contractmaanden</li>
+        <li>Iedereen kan aanbrengen — werknemer of niet</li>
+        <li>Geen voorwaarden — gewoon delen, klaar</li>
+        <li>Maandelijks tot contract eindigt</li>
+        <li>Levenslange koppeling tussen jou en aangebrachte</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section style="margin-bottom: 64px;">
+  <div class="section-head">
+    <span class="eyebrow">— VEELGESTELDE VRAGEN</span>
+    <h2>Veel gevraagd.<br><em>Eerlijk beantwoord.</em></h2>
+  </div>
+
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">Wat is het verschil tussen aanbrengen voor shifts en vaste banen?</div>
+      <div class="faq-a">
+        <p style="margin-bottom: 8px;"><strong>Shifts (losse werkdagen):</strong> Je krijgt €1 voor elk uur dat je aangebrachte persoon werkt via KLOK. Werkt iemand 100 uur in een maand → jij krijgt €100/maand. Loopt levenslang door zolang ze blijven werken.</p>
+        <p><strong>Vaste banen:</strong> Je krijgt minimaal €100/maand zolang het contract loopt. Bij schaarse profielen verhogen werkgevers dit tot €300/maand of meer. Bij een 24-maands contract kan dit oplopen tot €7.200 per aanbrenging.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Moet ik zelf werken via KLOK om mensen aan te brengen?</div>
+      <div class="faq-a">
+        Nee. Iedereen met een KLOK-account kan aanbrengen. Of je nu zelf werkt via KLOK of niet — als jouw aanbreng-link wordt gebruikt door iemand die later een vaste baan via KLOK krijgt, ontvang je de maandelijkse bonus.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Wanneer krijg ik de bonus uitbetaald?</div>
+      <div class="faq-a">
+        De bonus wordt maandelijks automatisch op je rekening gestort, zolang het contract van de aangebrachte persoon loopt. Eerste betaling: 1 maand na ingangsdatum nieuwe baan. Daarna: elke maand op de 5e.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Wat als de aangebrachte persoon ontslag neemt?</div>
+      <div class="faq-a">
+        Dan stopt de maandelijkse bonus voor jou. Maar als ze later een nieuwe vaste baan via KLOK vinden, herstart de bonus automatisch — de levenslange koppeling tussen jou en de aangebrachte persoon blijft bestaan.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Hoeveel mensen mag ik aanbrengen?</div>
+      <div class="faq-a">
+        Onbeperkt. Elke aanbrenging die uitkomt op een vaste baan levert een eigen maandelijkse bonus op. Sara kan bijvoorbeeld 5 mensen aanbrengen — 5 actieve bonussen per maand tegelijk.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Hoe zit het met de belasting over mijn aanbreng-bonus?</div>
+      <div class="faq-a">
+        <p style="margin-bottom: 12px;">Je aanbreng-bonus is een <strong>bruto bedrag</strong>. Wij maken het bedrag <strong>1-op-1 over naar je rekening</strong> — geen inhoudingen vooraf.</p>
+        <p style="margin-bottom: 12px;">KLOK <strong>geeft je verdiensten door aan de Belastingdienst</strong>, zodat alles netjes geregistreerd staat.</p>
+        <p style="margin-bottom: 12px;"><strong>Bij je jaarlijkse aangifte inkomstenbelasting</strong> betaal jij vervolgens zelf de belasting over de aanbreng-bonussen die je hebt ontvangen. Het bedrag staat al voor je klaargezet bij de Belastingdienst.</p>
+        <p style="font-size: 13px; color: var(--stone-500); padding: 10px 12px; background: var(--cream); border-radius: 6px;">💡 Tip: zet ongeveer 37-49% van je aanbreng-inkomsten apart op een spaarrekening — afhankelijk van je belastingschijf — zodat je niet voor verrassingen komt te staan bij je IB-aangifte.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Wie betaalt eigenlijk die bonus?</div>
+      <div class="faq-a">
+        De werkgever. Bij elke vaste vacature stelt de werkgever zelf een matching-fee in (minimaal €100/mnd). Werkgevers met schaarse profielen zoals IC-verpleegkundigen verhogen dit naar €200-€300/mnd om sneller goede mensen te vinden. Deze fee gaat 100% naar de aanbrenger.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Wat als iemand zich aanmeldt zonder mijn link?</div>
+      <div class="faq-a">
+        Dan ben jij niet hun aanbrenger en krijg je geen bonus. Belangrijk dus om altijd jouw persoonlijke link te delen. Als ze al een KLOK account hebben kunnen ze niet meer als jouw aangebrachte gekoppeld worden — dat voorkomt fraude.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Kan ik zien wie ik heb aangebracht?</div>
+      <div class="faq-a">
+        Ja. In je KLOK account zie je een dashboard met alle aanbrengingen, hun status (actief/zoekend/in dienst), en je verdiend bedrag per maand. Volledig transparant.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section">
+  <h2>Begin <em>vandaag</em>.</h2>
+  <p>Maak gratis een KLOK account aan, krijg je persoonlijke aanbreng-link, en deel de eerste vacature met iemand uit je netwerk.</p>
+  <div class="cta-buttons">
+    <a href="https://app.klok.works/signup?role=employee" class="btn-primary">Account aanmaken →</a>
+    <a href="/vacatures.html" class="btn-secondary">Bekijk vacatures</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="logo">KLOK<span class="dot"></span></div>
+  <p class="footer-text">Het werk regelt zichzelf · klok.works</p>
+  <div class="footer-links">
+    <a href="/werkgevers.html">Voor werkgevers</a>
+    <a href="/werknemers.html">Voor werknemers</a>
+    <a href="/vacatures.html">Vacatures</a>
+    <a href="/aanbrengen.html">Aanbrengen</a>
+    <a href="/over-ons.html">Over ons</a>
+    <a href="/contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    item.classList.toggle('open');
+  });
+});
+</script>
+
+</body>
+</html>

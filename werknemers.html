@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Voor werknemers — KLOK Works. Werk wanneer je wilt, verdien aan je netwerk, één app voor alles.">
+<title>Voor werknemers — KLOK Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.calc-widget { background: var(--ink); color: var(--paper); padding: 48px; border: 1px solid var(--stone-700); }
+.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 768px) { .calc-row { grid-template-columns: 1fr; } }
+.calc-input-group { margin-bottom: 32px; }
+.calc-input-group:last-child { margin-bottom: 0; }
+.calc-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--stone-500); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.calc-display { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--lime); }
+.calc-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--stone-700); outline: none; border-radius: 2px; }
+.calc-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; background: var(--lime); border-radius: 50%; cursor: pointer; border: 3px solid var(--ink); }
+.calc-slider::-moz-range-thumb { width: 16px; height: 16px; background: var(--lime); border-radius: 50%; cursor: pointer; border: 3px solid var(--ink); }
+.calc-result { background: var(--ink-soft); padding: 32px; border: 1px solid var(--stone-700); }
+.calc-result .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--stone-500); margin-bottom: 8px; }
+.calc-result .num { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 500; color: var(--lime); letter-spacing: -0.03em; line-height: 1; }
+.calc-result.hero { background: var(--lime); border-color: var(--lime); text-align: center; padding: 40px; }
+.calc-result.hero .num { font-size: 80px; color: var(--ink); }
+.calc-result.hero .label { color: var(--stone-700); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="werknemers.html">Voor werknemers</a>
+      <a href="werkgevers.html">Voor werkgevers</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="aanbrengen.html">Aanbrengen</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="inloggen.html" class="btn btn-ghost">Inloggen</a>
+      <a href="aanmelden.html" class="btn btn-primary">Aanmelden</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="werknemers.html">Voor werknemers</a>
+  <a href="werkgevers.html">Voor werkgevers</a>
+  <a href="vacatures.html">Vacatures</a>
+  <a href="aanbrengen.html">Aanbrengen</a>
+  <a href="over-ons.html">Over ons</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section style="padding: 80px 0 64px; background: var(--cream);">
+  <div class="container">
+    <span class="eyebrow">— Voor werknemers</span>
+    <h1 class="display section-title mt-2" style="font-size: clamp(48px, 8vw, 110px);">Werk wanneer<br>je wilt. <em>Verdien<br>óók als je<br>niet werkt.</em></h1>
+    <p class="section-lead mt-3">KLOK is een marktplaats voor werknemers die controle willen over hun eigen tijd én hun eigen verdienen. Geen baas die roostert. Geen platform dat 30% afroomt. Een app die met jou meedenkt.</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <a href="aanmelden.html" class="btn btn-primary btn-large">Aanmelden in 5 min →</a>
+      <a href="#referral" class="btn btn-ghost btn-large">Bereken passief inkomen</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Wat zit erin voor jou</span>
+      <h2 class="section-title">5 dingen die andere<br><em>platforms niet bieden.</em></h2>
+    </div>
+    
+    <div class="grid-2" style="gap: 0;">
+      <div class="card reveal" style="border-right: none;">
+        <span class="card-num">01</span>
+        <h3 class="card-title">Eén app voor 2 werk-types</h3>
+        <p class="card-text">Shifts (losse diensten met contract via partner) en Vacatures (vast werk). Niet verschillende apps voor verschillende soorten werk — alles in één KLOK-app.</p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <span class="card-num">02</span>
+        <h3 class="card-title">€ 1 per uur passief</h3>
+        <p class="card-text">Breng vrienden aan. Zolang zij werken via KLOK, krijg jij € 1 per uur — door werkgever apart aan KLOK betaald, direct doorgestort naar jou. Levenslang. Geen MLM-piramide.</p>
+      </div>
+      <div class="card reveal reveal-delay-2" style="border-right: none; border-top: none;">
+        <span class="card-num">03</span>
+        <h3 class="card-title">Werkgever kiest contract</h3>
+        <p class="card-text">Voor Shifts en Vacatures kiest werkgever een contract-partner. Jij ziet vooraf welk type contract je tekent en wie je juridische werkgever wordt.</p>
+      </div>
+      <div class="card reveal reveal-delay-3" style="border-top: none;">
+        <span class="card-num">04</span>
+        <h3 class="card-title">Loon binnen 4 dagen</h3>
+        <p class="card-text">Loon wordt uitbetaald door de gekozen contract-partner — meestal binnen 4 werkdagen. Sommige partners bieden DirectPay (binnen 1 uur) tegen kleine vergoeding.</p>
+      </div>
+    </div>
+    
+    <div class="card card-ink reveal mt-4" style="grid-column: 1/-1;">
+      <span class="card-num">05</span>
+      <h3 class="card-title" style="color: var(--paper);">Volledige transparantie over je geld</h3>
+      <p class="card-text mb-4">Bij elke shift zie je vóóraf: bruto loon, vakantiegeld, pensioenopbouw, en wat er netto op je rekening komt. Geen verrassingen, geen kleine lettertjes. Werkgever betaalt 11,5% platformfee aan KLOK plus €1/uur referral als je een aanbrenger hebt — jij merkt daar niets van.</p>
+      <a href="hoe-het-werkt.html" class="btn-link" style="color: var(--lime);">Bekijk een voorbeeld-loonstrook →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AANBRENG INTRO ============ -->
+<section style="padding: 64px 0; background: var(--ink); color: var(--paper); position: relative; overflow: hidden;">
+  <div style="position: absolute; top: 50%; right: -150px; width: 500px; height: 500px; background: var(--lime); border-radius: 50%; opacity: 0.08; filter: blur(120px); transform: translateY(-50%);"></div>
+  
+  <div class="container" style="position: relative; z-index: 2;">
+    <div style="max-width: 720px; margin-bottom: 32px;">
+      <span class="eyebrow" style="color: var(--lime-dark, #B8DD24);">— EXTRA INKOMEN</span>
+      <h2 class="section-title mt-2" style="color: var(--paper);">
+        Verdien meer.<br>
+        <em style="font-style: italic; color: var(--lime);">Ook zonder shifts.</em>
+      </h2>
+      <p class="section-lead mt-3" style="color: var(--stone-300, #D6D3D1);">
+        Werk je via KLOK? Dan verdien je extra door iemand uit jouw netwerk aan te brengen. €1 per gewerkt uur bij shifts, €100+ per maand bij vaste banen — levenslang.
+      </p>
+    </div>
+
+    <div class="grid-3" style="gap: 16px; margin-bottom: 32px;">
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 24px; border-radius: 12px;">
+        <div class="serif" style="font-size: 56px; font-weight: 500; color: var(--lime); letter-spacing: -0.03em; line-height: 0.8; margin-bottom: 12px;">01</div>
+        <h3 class="serif" style="font-size: 20px; font-weight: 500; margin-bottom: 8px;">Deel je link</h3>
+        <p style="font-size: 14px; color: var(--stone-300, #D6D3D1); line-height: 1.5;">Persoonlijke aanbreng-link voor WhatsApp, Instagram, of gewoon in een gesprek.</p>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 24px; border-radius: 12px;">
+        <div class="serif" style="font-size: 56px; font-weight: 500; color: var(--lime); letter-spacing: -0.03em; line-height: 0.8; margin-bottom: 12px;">02</div>
+        <h3 class="serif" style="font-size: 20px; font-weight: 500; margin-bottom: 8px;">Iemand registreert</h3>
+        <p style="font-size: 14px; color: var(--stone-300, #D6D3D1); line-height: 1.5;">Wanneer iemand via jouw link een KLOK account maakt, ben jij hun aanbrenger — voor het leven.</p>
+      </div>
+
+      <div style="background: var(--lime); color: var(--ink); padding: 24px; border-radius: 12px;">
+        <div class="serif" style="font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.8; margin-bottom: 12px;">03</div>
+        <h3 class="serif" style="font-size: 20px; font-weight: 500; margin-bottom: 8px;">Bonus elke maand</h3>
+        <p style="font-size: 14px; line-height: 1.5;">Krijgen ze een vaste baan? €100+/mnd op je rekening, zolang het contract loopt.</p>
+      </div>
+    </div>
+
+    <a href="aanbrengen.html" class="btn btn-large" style="background: var(--lime); color: var(--ink); padding: 14px 28px; border-radius: 8px; font-weight: 600; display: inline-block;">Lees alles over aanbrengen →</a>
+  </div>
+</section>
+
+<section id="referral" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Reken zelf na</span>
+      <h2 class="section-title">Jouw passief<br><em>verdienmodel.</em></h2>
+      <p class="section-lead">Hoe meer mensen jij aanbrengt, hoe meer je passief verdient. Speel met de schuifjes hieronder.</p>
+    </div>
+    
+    <div class="calc-widget reveal" data-calc="referral">
+      <div class="calc-row">
+        <div>
+          <div class="calc-input-group">
+            <div class="calc-label">
+              <span>Aantal aangebrachte werknemers</span>
+              <span class="calc-display" data-display="people">5</span>
+            </div>
+            <input type="range" class="calc-slider" data-input="people" min="1" max="50" value="5">
+          </div>
+          
+          <div class="calc-input-group">
+            <div class="calc-label">
+              <span>Gem. uren/week per persoon</span>
+              <span class="calc-display" data-display="hrs">12 uur</span>
+            </div>
+            <input type="range" class="calc-slider" data-input="hrs" min="4" max="40" value="12">
+          </div>
+          
+          <p style="font-size: 13px; color: var(--stone-500); margin-top: 16px;">Op basis van € 1 per gewerkt uur. Cijfers zijn maandelijks gemiddeld over een jaar.</p>
+        </div>
+        
+        <div>
+          <div class="calc-result hero">
+            <div class="label">Per maand passief</div>
+            <div class="num" data-output="monthly">€ 260</div>
+          </div>
+          
+          <div class="grid-2 mt-2">
+            <div class="calc-result">
+              <div class="label">Per jaar</div>
+              <div class="num" style="font-size: 36px;" data-output="yearly">€ 3.120</div>
+            </div>
+            <div class="calc-result">
+              <div class="label">Over 5 jaar</div>
+              <div class="num" style="font-size: 36px;" data-output="fiveyear">€ 15.600</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="reveal mt-4">
+      <p class="text-center" style="color: var(--stone-500); font-size: 14px; max-width: 600px; margin: 0 auto;">
+        Een gemiddelde KLOK-werknemer brengt 4-7 mensen aan in het eerste jaar. Sommigen brengen er 30+. Dat ligt aan jou.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Drie levens, één app</span>
+      <h2 class="section-title">Iemand zoals jij<br><em>kan dit ook.</em></h2>
+    </div>
+    
+    <div class="grid-3">
+      <div class="testimonial reveal">
+        <p class="testimonial-quote">Studeer fulltime, doe 4 avonden bediening. Verdien er € 1.290 per maand mee — waarvan een mooi extraatje passief van vrienden.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">E</div>
+          <div class="testimonial-meta">
+            <div class="name">Emma, 24 — student</div>
+            <div class="role">Bediening · Utrecht</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial reveal reveal-delay-1" style="background: var(--ink); color: var(--paper);">
+        <p class="testimonial-quote" style="color: var(--paper);">Twee kinderen, fulltime baan in logistiek. KLOK regelt mijn vaste contract via partner én extra weekend-shifts. Eén platform, alles overzichtelijk.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div class="testimonial-meta">
+            <div class="name" style="color: var(--paper);">Mo, 31 — gezin</div>
+            <div class="role">Logistiek · Rotterdam</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial reveal reveal-delay-2" style="background: var(--lime);">
+        <p class="testimonial-quote">Tussen studies door. Ik pak shifts wanneer ik wil. Geen vaste verplichtingen.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: var(--ink); color: var(--lime);">L</div>
+          <div class="testimonial-meta">
+            <div class="name">Lars, 22 — flexibel</div>
+            <div class="role">Diverse · Amsterdam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <p class="text-center mt-4" style="color: var(--stone-500); font-size: 13px;">
+      Voorbeelden zijn realistische schetsen — werknemers in onboarding-fase.
+    </p>
+  </div>
+</section>
+
+<section style="background: var(--ink); color: var(--paper);">
+  <div class="container text-center">
+    <div class="reveal" style="max-width: 700px; margin: 0 auto;">
+      <h2 class="section-title" style="color: var(--paper);">Begin met<br><em style="color: var(--lime);">verdienen.</em></h2>
+      <p class="section-lead" style="margin: 24px auto 40px; color: var(--stone-300);">Aanmelden duurt 5 minuten. Werken kan al morgen.</p>
+      <div class="flex gap-2 flex-wrap" style="justify-content: center;">
+        <a href="aanmelden.html" class="btn btn-lime btn-large">Aanmelden</a>
+        <a href="download.html" class="btn btn-ghost btn-large" style="color: var(--paper); border-color: rgba(255,255,255,0.2);">App downloaden</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-mark">KLOK<span class="dot"></span><br><em>Works.</em></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>De marktplaats voor flex-werk</h5>
+        <p>Eén platform voor shifts en vacatures. Wij zijn een platform — geen uitzendbureau. Onze contract-partners regelen het loonadministratieve deel.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Werknemer</h5>
+        <a href="werknemers.html">Voor werknemers</a>
+        <a href="aanmelden.html">Aanmelden</a>
+      </div>
+      <div class="footer-col">
+        <h5>Werkgever</h5>
+        <a href="werkgevers.html">Voor werkgevers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Bedrijf</h5>
+        <a href="over-ons.html">Over ons</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 KLOK Works B.V. · KvK 12345678 · AVG-compliant</div>
+      <div class="flex gap-3">
+        <a href="#" style="color: var(--stone-500);">Privacy</a>
+        <a href="#" style="color: var(--stone-500);">Voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function() {
+  const widget = document.querySelector('.calc-widget[data-calc="referral"]');
+  if (!widget) return;
+  const peopleInput = widget.querySelector('[data-input="people"]');
+  const hrsInput = widget.querySelector('[data-input="hrs"]');
+  const peopleDisp = widget.querySelector('[data-display="people"]');
+  const hrsDisp = widget.querySelector('[data-display="hrs"]');
+  const monthOut = widget.querySelector('[data-output="monthly"]');
+  const yearOut = widget.querySelector('[data-output="yearly"]');
+  const fiveOut = widget.querySelector('[data-output="fiveyear"]');
+  function update() {
+    const people = parseInt(peopleInput.value);
+    const hrs = parseInt(hrsInput.value);
+    peopleDisp.textContent = people;
+    hrsDisp.textContent = hrs + ' uur';
+    const monthly = Math.round(people * hrs * 4.33);
+    const yearly = monthly * 12;
+    const five = yearly * 5;
+    monthOut.textContent = '€ ' + monthly.toLocaleString('nl-NL');
+    yearOut.textContent = '€ ' + yearly.toLocaleString('nl-NL');
+    fiveOut.textContent = '€ ' + five.toLocaleString('nl-NL');
+  }
+  peopleInput.addEventListener('input', update);
+  hrsInput.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>

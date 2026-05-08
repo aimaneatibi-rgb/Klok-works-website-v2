@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Veelgestelde vragen over KLOK Works — de marktplaats voor flex-werk.">
+<title>FAQ — KLOK Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.faq-tabs { display: flex; gap: 8px; margin-bottom: 48px; border-bottom: 1px solid var(--stone-200); }
+.faq-tab { padding: 14px 24px; background: none; border: none; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--stone-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+.faq-tab.active { color: var(--ink); border-bottom-color: var(--lime); }
+.faq-tab:hover { color: var(--ink); }
+.faq-section { display: none; }
+.faq-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="werknemers.html">Voor werknemers</a>
+      <a href="werkgevers.html">Voor werkgevers</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="aanbrengen.html">Aanbrengen</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="inloggen.html" class="btn btn-ghost">Inloggen</a>
+      <a href="aanmelden.html" class="btn btn-primary">Aanmelden</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="werknemers.html">Voor werknemers</a>
+  <a href="werkgevers.html">Voor werkgevers</a>
+  <a href="vacatures.html">Vacatures</a>
+  <a href="aanbrengen.html">Aanbrengen</a>
+  <a href="over-ons.html">Over ons</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section style="padding: 80px 0 64px; background: var(--cream);">
+  <div class="container">
+    <span class="eyebrow">— FAQ</span>
+    <h1 class="display section-title mt-2" style="font-size: clamp(48px, 8vw, 110px);">Veelgestelde<br><em>vragen.</em></h1>
+    <p class="section-lead mt-3">Geen marketing-praatjes. Eerlijke antwoorden op de vragen die je écht hebt.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width: 900px;">
+    
+    <div class="faq-tabs">
+      <button class="faq-tab active" data-tab="werknemers">Voor werknemers</button>
+      <button class="faq-tab" data-tab="werkgevers">Voor werkgevers</button>
+      <button class="faq-tab" data-tab="aanbrengen">Aanbrengen</button>
+      <button class="faq-tab" data-tab="algemeen">Algemeen</button>
+    </div>
+    
+    <div class="faq-section active" data-section="werknemers">
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoeveel kost het mij om mij aan te melden?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Niets. KLOK is volledig gratis voor werknemers — geen abonnement, geen verborgen kosten, geen aftrek van je loon. Wij verdienen alleen aan platformfees die werkgevers betalen, niet aan jou.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe werkt het referral-programma?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Stuur je persoonlijke link naar vrienden. Wanneer zij zich aanmelden via jouw link én daadwerkelijk werken via KLOK, krijg jij <strong>€ 1 per gewerkt uur</strong> — passief, levenslang, zolang ze actief zijn.</p>
+          <p style="margin-top: 12px;">Bij vaste vacatures krijg jij <strong>€ 100 ex BTW per maand contract</strong>, vooraf in één keer betaald door de werkgever en maandelijks aan jou uitgekeerd zolang je aangebrachte vriend daar werkt.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Krijg ik een arbeidscontract via KLOK?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Nee, niet via KLOK zelf. KLOK is een marktplaats — geen werkgever en geen uitzendbureau. Je arbeidscontract komt via een van onze contract-partners (uitzendbureau, payroll-bedrijf, of rechtstreeks bij de werkgever).</p>
+          <p style="margin-top: 12px;">De werkgever kiest welke contract-partner past bij hun situatie. Jij ziet altijd vooraf welk type contract het wordt en wie de juridische werkgever is.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe snel krijg ik mijn loon?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Loonbetaling loopt via de gekozen contract-partner. De meeste partners betalen binnen 4 werkdagen na uren-goedkeuring door werkgever. Sommige partners bieden DirectPay (binnen 1 uur) tegen kleine vergoeding.</p>
+          <p style="margin-top: 12px;">Vakantiegeld, pensioenopbouw en andere cao-zaken regelt de contract-partner volgens Nederlandse wet- en regelgeving.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Welke werk-types zijn er?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Shifts</strong> — losse diensten bij werkgevers (horeca, retail, logistiek, bouw, zorg, bezorging). Met arbeidscontract via gekozen partner.</p>
+          <p style="margin-top: 12px;"><strong>Vacatures</strong> — langdurige posities (16+ uur per week). Werkgever kiest contract-vorm via een van onze contract-partners.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat als ik me ziek meld?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Bij Shifts en Vacatures meld je je ziek bij de gekozen contract-partner — die volgt de Nederlandse cao-regels.</p>
+          <p style="margin-top: 12px;">No-show zonder reden: € 50 boete (eerste keer waarschuwing).</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Kan ik shifts annuleren?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Tot 48 uur voor de shift kun je vrij annuleren. Daarna alleen via een ziekmelding (door werkgever te bevestigen). No-show binnen 48u zonder geldige reden: € 50 boete + € 25 voor je referrer.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wie is mijn juridische werkgever?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Niet KLOK. Voor Shifts en Vacatures wordt jouw juridische werkgever de contract-partner die de werkgever heeft gekozen — bijvoorbeeld een uitzendbureau of payroll-bedrijf. Bij rechtstreeks dienstverband: de werkgever zelf.</p>
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="faq-section" data-section="werkgevers">
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat kost KLOK voor mijn bedrijf?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Voor <strong>shifts</strong>: 11,5% platformfee over de werkgeverskosten. Plus € 1/uur extra als de werknemer via een aanbrenger binnen is gekomen (gaat naar de aanbrenger). Vergelijk: Randstad rekent 25-30% marge — wij dus aanzienlijk goedkoper.</p>
+          <p style="margin-top: 12px;">Voor <strong>vaste vacatures</strong>: € 350 ex BTW per 4 weken zolang je vacature openstaat (listing-fee). Plus minimaal € 100 ex BTW per maand contract bij succesvolle match (matching-fee, vooraf betaald, gaat naar de aanbrenger). Je mag dit bedrag verhogen om je vacature aantrekkelijker te maken.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe werkt de matching-fee precies?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Wanneer er een succesvolle match is op een vacature, betaal je vooraf in één keer: minimaal € 100 ex BTW × het aantal maanden van het contract.</p>
+          <p style="margin-top: 12px;">Voorbeeld: 12-maanden contract = € 1.200 vooraf. Dit gaat in zijn geheel naar de werknemer-aanbrenger (referrer), maand voor maand uitbetaald zolang de werknemer er werkt.</p>
+          <p style="margin-top: 12px;">Voor schaarse profielen mag je dit bedrag verhogen, bijvoorbeeld € 150/maand of € 200/maand. Het volledige bedrag gaat dan naar de aanbrenger — een sterke prikkel voor het netwerk om kandidaten naar jou toe te sturen.</p>
+          <p style="margin-top: 12px;">Geen refunds bij vroegtijdig vertrek. Wel: gratis re-match binnen 30 dagen als de werknemer in proeftijd vertrekt.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wie regelt het arbeidscontract?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Niet KLOK. Wij zijn een marktplaats — geen uitzendbureau. Voor de juridische kant van je werknemer (contract, loon, cao, pensioen, ziektewet) kies je een contract-partner uit ons netwerk.</p>
+          <p style="margin-top: 12px;">Beschikbare opties: erkende uitzendbureau-partners, payroll-partners voor vaste contracten, of direct dienstverband (werknemer komt direct bij jouw bedrijf in dienst).</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe snel kan ik personeel inhuren?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Plaats een shift in de app. Werknemers reageren meestal binnen het uur. Last-minute uitval? Plaats opnieuw, gemiddeld snel ingevuld door een geverifieerde KLOK-werknemer.</p>
+          <p style="margin-top: 12px;">Voor vaste vacatures: hangt af van profiel. Eenvoudige profielen meestal binnen 2 weken meerdere reacties.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat als iemand niet komt opdagen?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Eerste no-show: KLOK plaatst de shift opnieuw, jij betaalt geen extra fee. Werknemer krijgt boete + waarschuwing. Bij herhaling: account-blokkering.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe werkt facturatie?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Bij <strong>shifts</strong>: maandelijkse factuur van KLOK voor het platformfee-deel (11,5%). Loondeel loopt apart via je gekozen contract-partner.</p>
+          <p style="margin-top: 12px;">Bij <strong>vaste vacatures</strong>: automatische incasso voor listing-fee (per 4 weken), eenmalige factuur voor matching-fee bij succesvolle match.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Welke sectoren ondersteunen jullie?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Op dit moment volledig operationeel in: horeca, retail, logistiek, bezorging, bouw. In ontwikkeling: zorg en kinderopvang. Andere sectoren mogelijk op aanvraag.</p>
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="faq-section" data-section="aanbrengen">
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat is het verschil tussen aanbrengen voor shifts en vaste banen?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Shifts (losse werkdagen):</strong> Je krijgt €1 voor elk uur dat je aangebrachte persoon werkt via KLOK. Werkt iemand 100 uur in een maand → jij krijgt €100/maand. Loopt levenslang door zolang ze blijven werken.</p>
+          <p style="margin-top: 12px;"><strong>Vaste banen:</strong> Je krijgt minimaal €100/maand zolang het contract loopt. Bij schaarse profielen verhogen werkgevers dit tot €300/maand of meer. Bij een 24-maands contract kan dit oplopen tot €7.200 per aanbrenging.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Moet ik zelf werken via KLOK om mensen aan te brengen?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Nee. Iedereen met een KLOK-account kan aanbrengen — werknemers, vrienden, zelfs werkgevers van andere bedrijven. Je hoeft niet zelf te werken via het platform.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wanneer krijg ik de bonus uitbetaald?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Maandelijks automatisch op je rekening. Eerste betaling: 1 maand na ingangsdatum nieuwe baan of eerste shift. Daarna: elke maand op de 5e, zolang het contract loopt of de persoon blijft werken.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe zit het met de belasting over mijn aanbreng-bonus?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Je aanbreng-bonus is een <strong>bruto bedrag</strong>. Wij maken het bedrag <strong>1-op-1 over naar je rekening</strong> — geen inhoudingen vooraf.</p>
+          <p style="margin-top: 12px;">KLOK <strong>geeft je verdiensten door aan de Belastingdienst</strong>, zodat alles netjes geregistreerd staat.</p>
+          <p style="margin-top: 12px;"><strong>Bij je jaarlijkse aangifte inkomstenbelasting</strong> betaal jij vervolgens zelf de belasting over de aanbreng-bonussen die je hebt ontvangen. Het bedrag staat al voor je klaargezet bij de Belastingdienst.</p>
+          <p style="margin-top: 12px; font-size: 13px; color: var(--stone-500); padding: 10px 14px; background: var(--cream); border-radius: 6px;">💡 Tip: zet ongeveer 37-49% van je aanbreng-inkomsten apart op een spaarrekening — afhankelijk van je belastingschijf — zodat je niet voor verrassingen komt te staan bij je IB-aangifte. Voor persoonlijk advies: raadpleeg een belastingadviseur.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat als de aangebrachte persoon ontslag neemt?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Dan stopt de bonus. Maar — en dit is belangrijk — als ze later weer een vaste baan of shift via KLOK doen, herstart de bonus automatisch. De koppeling tussen jou en de aangebrachte persoon blijft levenslang in onze systemen.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoeveel mensen mag ik aanbrengen?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Onbeperkt. Elke aanbrenging die uitkomt op een vaste baan of shift levert een eigen bonus op. Sara kan bijvoorbeeld 5 mensen aanbrengen — 5 actieve bonussen per maand tegelijk.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wie betaalt eigenlijk die bonus?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>De werkgever. Bij elke vaste vacature stelt de werkgever zelf een matching-fee in (minimaal €100/maand). Die fee gaat 100% naar de aanbrenger — KLOK pakt er niets van af. Bij shifts betaalt de werkgever €1/u extra apart van de platformfee, ook 100% naar de aanbrenger.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat als iemand zich aanmeldt zonder mijn link?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Dan ben jij niet hun aanbrenger en krijg je geen bonus. Belangrijk dus om altijd jouw persoonlijke link te delen. Als ze al een KLOK account hebben kunnen ze niet meer als jouw aangebrachte gekoppeld worden — dat voorkomt misbruik.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Kan ik zien wie ik heb aangebracht?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Ja. In je KLOK account zie je een dashboard met alle aanbrengingen, hun status (actief/zoekend/in dienst), en je verdiend bedrag per maand. Volledig transparant — je kunt op elk moment je verdiensten checken.</p>
+        </div>
+      </div>
+      
+    </div>
+    
+    <div class="faq-section" data-section="algemeen">
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Wat maakt KLOK anders?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>KLOK is geen uitzendbureau, geen ZZP-platform en geen vacaturebank. Wij zijn een <strong>marktplaats</strong> die werknemers en werkgevers aan elkaar koppelt. De juridische kant (contracten, loon) regelen we met betrouwbare contract-partners.</p>
+          <p style="margin-top: 12px;">Onze grote differentiator: het <strong>referral-economiemodel</strong>. Werknemers verdienen levenslang € 1 per gewerkt uur per aangebrachte vriend. Dat bestaat nergens anders.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>In welke steden zijn jullie actief?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Recent gelanceerd in <strong>Utrecht</strong>. Uitrol naar andere steden in Nederland in 2026-2027. Aanmelden kan ook al voor andere steden — je hoort van ons zodra we daar starten.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Zijn jullie wel betrouwbaar?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>KLOK Works B.V. is een geregistreerd Nederlands software-bedrijf. KvK-nummer 12345678, gevestigd in Utrecht. Wij voldoen aan de AVG voor data-bescherming.</p>
+          <p style="margin-top: 12px;">Onze contract-partners zijn allen erkend en gecertificeerd (Waadi, SNA, ABU waar van toepassing). Wij selecteren onze partners zorgvuldig op basis van kwaliteit en compliance.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Hoe gaan jullie om met mijn data?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>AVG-compliant. Data wordt opgeslagen op Nederlandse servers. We delen geen persoonsgegevens met derden voor marketing. Je hebt op elk moment recht op inzage, correctie en verwijdering van je gegevens.</p>
+          <p style="margin-top: 12px;">Voor matching delen we relevante profielinformatie met de gekozen contract-partner — alleen wat strikt noodzakelijk is.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Met wie kan ik contact opnemen?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Voor algemene vragen: <a href="mailto:hallo@klok.works" style="color: var(--ink); text-decoration: underline;">hallo@klok.works</a><br>
+          Voor support: in de app via "Hulp"<br>
+          Adres: Mariaplaats 12, 3511 LH Utrecht</p>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section style="background: var(--cream);">
+  <div class="container text-center">
+    <div class="reveal" style="max-width: 700px; margin: 0 auto;">
+      <h2 class="section-title">Niet gevonden<br><em>wat je zocht?</em></h2>
+      <p class="section-lead" style="margin: 24px auto 40px;">Stuur ons een mailtje — we reageren binnen één werkdag.</p>
+      <a href="contact.html" class="btn btn-primary btn-large">Neem contact op →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-mark">KLOK<span class="dot"></span><br><em>Works.</em></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>De marktplaats voor flex-werk</h5>
+        <p>Eén platform voor shifts en vacatures. Wij zijn een platform — geen uitzendbureau. Onze contract-partners regelen het loonadministratieve deel.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Werknemer</h5>
+        <a href="werknemers.html">Voor werknemers</a>
+        <a href="aanmelden.html">Aanmelden</a>
+      </div>
+      <div class="footer-col">
+        <h5>Werkgever</h5>
+        <a href="werkgevers.html">Voor werkgevers</a>
+        <a href="werkgevers.html#prijzen">Prijzen</a>
+      </div>
+      <div class="footer-col">
+        <h5>Bedrijf</h5>
+        <a href="over-ons.html">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 KLOK Works B.V. · KvK 12345678 · AVG-compliant</div>
+      <div class="flex gap-3">
+        <a href="#" style="color: var(--stone-500);">Privacy</a>
+        <a href="#" style="color: var(--stone-500);">Voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('.faq-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    const target = this.dataset.tab;
+    document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.faq-section').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelector(`.faq-section[data-section="${target}"]`).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

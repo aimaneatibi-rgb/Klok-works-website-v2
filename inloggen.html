@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Log in op KLOK Works.">
+<title>Inloggen — KLOK Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--cream); }
+.login-card { background: var(--paper); padding: 48px; max-width: 480px; width: 100%; border: 1px solid var(--stone-200); }
+@media (max-width: 480px) { .login-card { padding: 32px 24px; } }
+.login-tabs { display: flex; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid var(--stone-200); }
+.login-tab { flex: 1; padding: 12px; background: none; border: none; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--stone-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+.login-tab.active { color: var(--ink); border-bottom-color: var(--lime); }
+</style>
+</head>
+<body>
+
+<nav class="nav" style="background: var(--cream); border-bottom: 1px solid var(--stone-200);">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="werknemers.html">Voor werknemers</a>
+      <a href="werkgevers.html">Voor werkgevers</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="aanbrengen.html">Aanbrengen</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="aanmelden.html" class="btn btn-primary">Aanmelden</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <h1 class="serif" style="font-size: 36px; font-weight: 500; letter-spacing: -0.02em; text-align: center; margin-bottom: 8px;">Welkom terug.</h1>
+    <p style="text-align: center; color: var(--stone-500); margin-bottom: 32px;">Log in op je KLOK account.</p>
+    
+    <div class="login-tabs">
+      <button class="login-tab active">Werknemer</button>
+      <button class="login-tab">Werkgever</button>
+    </div>
+    
+    <form class="form" onsubmit="handleLogin(event)">
+      <div class="form-group mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" required>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="form-label">Wachtwoord</label>
+        <input type="password" class="form-input" required>
+      </div>
+      
+      <div class="flex" style="justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <label style="display: flex; align-items: center; font-size: 13px; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 8px;"> Onthoud mij
+        </label>
+        <a href="#" style="font-size: 13px; color: var(--ink); text-decoration: underline;">Wachtwoord vergeten?</a>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Inloggen →</button>
+    </form>
+    
+    <div style="display: flex; align-items: center; gap: 16px; margin: 32px 0;">
+      <div style="flex: 1; height: 1px; background: var(--stone-200);"></div>
+      <span style="font-size: 11px; color: var(--stone-500); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.15em;">OF</span>
+      <div style="flex: 1; height: 1px; background: var(--stone-200);"></div>
+    </div>
+    
+    <a href="aanmelden.html" class="btn btn-ghost btn-large" style="width: 100%;">Aanmelden als nieuwe gebruiker</a>
+    
+    <p style="text-align: center; margin-top: 24px; font-size: 12px; color: var(--stone-500);">Voor werknemers: log bij voorkeur in via de <a href="#" style="color: var(--ink); text-decoration: underline;">KLOK app</a>.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  alert('Login functionaliteit komt zodra de app live is.');
+}
+document.querySelectorAll('.login-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

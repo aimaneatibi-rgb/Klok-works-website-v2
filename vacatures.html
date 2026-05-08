@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO meta tags -->
+<title>Vacatures · KLOK Works · Werk regelen zonder tussenpersoon</title>
+<meta name="description" content="Bekijk alle openstaande vacatures op KLOK Works. Direct solliciteren bij werkgevers in horeca, retail, logistiek en meer. Geen uitzendbureau-marges.">
+<meta name="keywords" content="vacatures, horeca, retail, logistiek, flexwerk, utrecht, amsterdam, rotterdam, werk">
+<link rel="canonical" href="https://klok.works/vacatures.html">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Vacatures · KLOK Works">
+<meta property="og:description" content="Werk regelen zonder tussenpersoon. Bekijk openstaande vacatures.">
+<meta property="og:url" content="https://klok.works/vacatures.html">
+<meta property="og:type" content="website">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Supabase JS via CDN (geen npm install nodig op de marketing site) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --ink: #0A0A0A;
+  --ink-soft: #1C1917;
+  --lime: #D9FF3E;
+  --lime-dark: #B8DD24;
+  --paper: #FAFAF9;
+  --cream: #F5F1EA;
+  --stone-700: #44403C;
+  --stone-500: #78716C;
+  --stone-400: #A8A29E;
+  --stone-300: #D6D3D1;
+  --stone-200: #E7E5E4;
+  --stone-100: #F5F5F4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.serif { font-family: 'Fraunces', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ============ NAV ============ */
+.nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--stone-200);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: baseline;
+}
+.logo .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  margin-left: 3px;
+  transform: translateY(-2px);
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--lime-dark); }
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--ink-soft); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 24px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: var(--lime);
+  border-radius: 50%;
+  opacity: 0.08;
+  filter: blur(120px);
+  transform: translateY(-50%);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--lime-dark);
+  font-weight: 500;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  margin: 12px 0 16px;
+}
+.hero h1 em { color: var(--lime); font-style: italic; }
+.hero p {
+  font-size: 17px;
+  color: var(--stone-300);
+  max-width: 600px;
+  line-height: 1.55;
+}
+
+/* ============ FILTERS ============ */
+.filters {
+  background: var(--paper);
+  border-bottom: 1px solid var(--stone-200);
+  padding: 16px 24px;
+  position: sticky;
+  top: 65px;
+  z-index: 40;
+}
+.filters-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--stone-500);
+  font-weight: 600;
+}
+.filter-pill {
+  padding: 7px 14px;
+  background: var(--cream);
+  border: 1px solid var(--stone-200);
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.filter-pill:hover { border-color: var(--ink); }
+.filter-pill.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.results-count {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--stone-500);
+}
+
+/* ============ EXPLAINER BANNER ============ */
+.explainer {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.explainer::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: var(--lime);
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(80px);
+  transform: translateY(-50%);
+}
+.explainer-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+.explainer-text {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+.explainer-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--lime-dark);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.explainer h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.explainer h3 em { color: var(--lime); font-style: italic; }
+.explainer p {
+  font-size: 14px;
+  color: var(--stone-300);
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .explainer { flex-direction: column; text-align: center; padding: 20px; }
+  .explainer-icon { font-size: 32px; }
+}
+
+/* ============ VACATURES GRID ============ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.vacatures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.vacature-card {
+  background: var(--paper);
+  border: 1px solid var(--stone-200);
+  border-radius: 10px;
+  padding: 24px;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vacature-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(0,0,0,0.1);
+}
+.vacature-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.company {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--stone-500);
+  font-weight: 600;
+}
+.sector-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.vacature-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.vacature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--stone-700);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.meta-item svg { flex-shrink: 0; }
+.salary {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+.vacature-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.perk-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--cream);
+  border-radius: 12px;
+  color: var(--stone-700);
+}
+
+/* ============ REFERRAL BONUS BLOCK ============ */
+.referral-block {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.referral-block.premie {
+  background: var(--lime);
+  color: var(--ink);
+}
+.referral-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--lime);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.referral-block.premie .referral-label {
+  color: var(--ink);
+}
+.referral-amount {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.referral-formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--stone-400);
+  margin-top: 2px;
+}
+.referral-block.premie .referral-formula {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+.vacature-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--stone-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.posted-at {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--stone-500);
+}
+.apply-btn {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.apply-btn:hover { background: var(--lime); color: var(--ink); }
+
+/* ============ EMPTY STATE ============ */
+.empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--stone-500);
+}
+.empty h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  color: var(--ink);
+  margin: 16px 0 8px;
+  font-weight: 500;
+}
+
+/* ============ LOADING ============ */
+.loading {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--stone-500);
+}
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--stone-200);
+  border-top-color: var(--lime-dark);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ DEMO BANNER ============ */
+.demo-banner {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px 24px;
+  text-align: center;
+  margin-top: 60px;
+}
+.footer .logo { color: var(--paper); margin-bottom: 16px; }
+.footer-text {
+  color: var(--stone-400);
+  font-size: 14px;
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 600px) {
+  .filters-inner { gap: 8px; }
+  .filter-pill { padding: 6px 11px; font-size: 12px; }
+  .results-count { width: 100%; margin-left: 0; }
+  .vacatures-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="/werkgevers.html">Voor werkgevers</a>
+      <a href="/werknemers.html">Voor werknemers</a>
+      <a href="/vacatures.html" style="color: var(--lime-dark);">Vacatures</a>
+      <a href="/hoe-het-werkt.html">Hoe het werkt</a>
+    </div>
+    <a href="https://app.klok.works/login" class="nav-cta">Inloggen</a>
+  </div>
+</nav>
+
+<!-- ============ DEMO BANNER (hide later) ============ -->
+<div class="demo-banner" id="demo-banner" style="display:none;">
+  ⚠️ Demo-data wordt getoond. Configureer Supabase keys in dit bestand om echte vacatures te tonen.
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">— OPENSTAANDE VACATURES · LIVE</span>
+    <h1>Werk dat<br><em>klopt.</em></h1>
+    <p>Vaste banen bij werkgevers die kiezen voor eerlijke werving. Geen tussenpersoon. Geen verborgen marges. Solliciteer direct via KLOK.</p>
+  </div>
+</header>
+
+<!-- ============ FILTERS ============ -->
+<div class="filters">
+  <div class="filters-inner">
+    <span class="filter-label">Sector:</span>
+    <button class="filter-pill active" data-sector="all">Alle</button>
+    <button class="filter-pill" data-sector="horeca">Horeca</button>
+    <button class="filter-pill" data-sector="retail">Retail</button>
+    <button class="filter-pill" data-sector="logistics">Logistiek</button>
+    <button class="filter-pill" data-sector="construction">Bouw</button>
+    <button class="filter-pill" data-sector="healthcare">Zorg</button>
+    <button class="filter-pill" data-sector="delivery">Bezorging</button>
+    <span class="results-count" id="results-count"></span>
+  </div>
+</div>
+
+<!-- ============ VACATURES ============ -->
+<main class="container">
+  <div id="vacatures-container">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Vacatures laden...</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="logo">KLOK<span class="dot"></span></div>
+  <p class="footer-text">Het werk regelt zichzelf · klok.works</p>
+</footer>
+
+<script>
+// ============================================================
+// CONFIG — vervang deze 2 waardes met je eigen Supabase keys
+// ============================================================
+// Vind ze in: Supabase Dashboard → Settings → API
+// Project URL: begin met "https://" — voorbeeld: https://abcdefgh.supabase.co
+// Anon key: lange string die begint met "eyJ..."
+//
+// Deze keys zijn VEILIG om publiek te zetten — Supabase RLS policies
+// beperken wat ze kunnen doen (alleen lezen van public vacatures)
+// ============================================================
+
+const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+
+// Demo data fallback (als keys nog niet zijn ingevuld)
+// match_fee_cents = referral bonus per maand voor wie iemand aanbrengt
+// Totale bonus = match_fee_cents × contract_months
+const DEMO_VACATURES = [
+  {
+    id: '1',
+    title: 'Bediening avonden + weekenden',
+    sector: 'horeca',
+    employer_name: 'Restaurant Bocca',
+    city: 'Utrecht',
+    hours_per_week: 24,
+    contract_months: 12,
+    salary_min_cents: 220000,
+    salary_max_cents: 260000,
+    match_fee_cents: 10000,  // €100/mnd × 12 = €1.200 bonus
+    perks: ['Personeelskorting', 'Doorgroei mogelijk', 'Personeelsetentje'],
+    created_at: new Date(Date.now() - 86400000 * 2).toISOString()
+  },
+  {
+    id: '2',
+    title: 'Vakkenvuller weekend',
+    sector: 'retail',
+    employer_name: 'Albert Heijn Centrum',
+    city: 'Utrecht',
+    hours_per_week: 16,
+    contract_months: 12,
+    salary_min_cents: 180000,
+    salary_max_cents: 220000,
+    match_fee_cents: 10000,  // €100/mnd × 12 = €1.200 bonus
+    perks: ['Personeelskorting', 'Flexibele uren'],
+    created_at: new Date(Date.now() - 86400000 * 5).toISOString()
+  },
+  {
+    id: '3',
+    title: 'Bezorger fiets',
+    sector: 'delivery',
+    employer_name: 'PostNL Distribution',
+    city: 'Utrecht',
+    hours_per_week: 32,
+    contract_months: 6,
+    salary_min_cents: 240000,
+    salary_max_cents: 280000,
+    match_fee_cents: 15000,  // €150/mnd × 6 = €900 bonus (verhoogd, schaars profiel)
+    perks: ['Bedrijfsfiets', 'Gratis OV', 'Flexibele tijden'],
+    created_at: new Date(Date.now() - 86400000 * 1).toISOString()
+  },
+  {
+    id: '4',
+    title: 'Verpleegkundige IC',
+    sector: 'healthcare',
+    employer_name: 'Diakonessenhuis',
+    city: 'Utrecht',
+    hours_per_week: 32,
+    contract_months: 24,
+    salary_min_cents: 320000,
+    salary_max_cents: 380000,
+    match_fee_cents: 30000,  // €300/mnd × 24 = €7.200 PREMIE bonus (zeer schaars)
+    perks: ['Pensioen', '28 vakantiedagen', 'Bonus', 'Auto van de zaak'],
+    created_at: new Date(Date.now() - 86400000 * 7).toISOString()
+  },
+  {
+    id: '5',
+    title: 'Keukenhulp lunch shifts',
+    sector: 'horeca',
+    employer_name: 'Pizzeria Napoli',
+    city: 'Utrecht',
+    hours_per_week: 20,
+    contract_months: 6,
+    salary_min_cents: 195000,
+    salary_max_cents: 235000,
+    match_fee_cents: 10000,  // €100/mnd × 6 = €600 bonus
+    perks: ['Personeelseten', 'Sociale werkomgeving'],
+    created_at: new Date(Date.now() - 86400000 * 3).toISOString()
+  },
+  {
+    id: '6',
+    title: 'Allround bouwvakker',
+    sector: 'construction',
+    employer_name: 'Heijmans Utrecht',
+    city: 'Utrecht',
+    hours_per_week: 40,
+    contract_months: 12,
+    salary_min_cents: 280000,
+    salary_max_cents: 340000,
+    match_fee_cents: 20000,  // €200/mnd × 12 = €2.400 bonus (verhoogd)
+    perks: ['Pensioen', 'Bedrijfswagen', 'Goede secundaire voorwaarden'],
+    created_at: new Date(Date.now() - 86400000 * 4).toISOString()
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let allVacatures = [];
+let currentSector = 'all';
+let usingDemo = false;
+
+// ============================================================
+// HELPERS
+// ============================================================
+const sectorLabels = {
+  horeca: 'Horeca',
+  retail: 'Retail',
+  logistics: 'Logistiek',
+  construction: 'Bouw',
+  healthcare: 'Zorg',
+  delivery: 'Bezorging'
+};
+
+function formatSalary(min, max) {
+  if (!min && !max) return '—';
+  const minE = (min / 100).toLocaleString('nl-NL');
+  const maxE = (max / 100).toLocaleString('nl-NL');
+  return `€${minE} – €${maxE}/mnd`;
+}
+
+function formatHoursWeek(hours) {
+  return `${hours} uur/week`;
+}
+
+function formatContract(months) {
+  if (months >= 12) return `${months / 12} jaar contract`;
+  return `${months} maand contract`;
+}
+
+function formatPostedAt(dateStr) {
+  const d = new Date(dateStr);
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  if (days === 0) return 'Vandaag geplaatst';
+  if (days === 1) return 'Gisteren geplaatst';
+  if (days < 7) return `${days} dagen geleden`;
+  if (days < 30) return `${Math.floor(days / 7)} weken geleden`;
+  return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
+}
+
+function formatReferral(matchFeeCents, contractMonths) {
+  // Geen referral bonus configureerd = niets tonen
+  if (!matchFeeCents || matchFeeCents <= 0) return null;
+  
+  const perMonth = matchFeeCents / 100;
+  const total = (matchFeeCents * contractMonths) / 100;
+  const isPremie = matchFeeCents > 10000; // > €100/mnd = premie tarief
+  
+  return {
+    perMonth: perMonth.toLocaleString('nl-NL'),
+    total: total.toLocaleString('nl-NL'),
+    months: contractMonths,
+    isPremie
+  };
+}
+
+// ============================================================
+// FETCH VACATURES FROM SUPABASE (or fallback to demo)
+// ============================================================
+async function fetchVacatures() {
+  // Check if Supabase is configured
+  if (SUPABASE_URL === 'YOUR_SUPABASE_URL_HERE' || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY_HERE') {
+    console.warn('Supabase not configured. Using demo data.');
+    document.getElementById('demo-banner').style.display = 'block';
+    usingDemo = true;
+    return DEMO_VACATURES;
+  }
+  
+  try {
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    
+    // Query: vacancies waar status='open' MET employer info via join
+    const { data, error } = await supabase
+      .from('vacancies')
+      .select(`
+        id,
+        title,
+        description,
+        hours_per_week,
+        contract_months,
+        salary_min_cents,
+        salary_max_cents,
+        match_fee_cents,
+        perks,
+        created_at,
+        employers (
+          company_name,
+          sector,
+          address
+        )
+      `)
+      .eq('status', 'open')
+      .order('created_at', { ascending: false });
+    
+    if (error) throw error;
+    
+    // Transform data om makkelijker te gebruiken
+    return (data || []).map(v => ({
+      id: v.id,
+      title: v.title,
+      hours_per_week: v.hours_per_week,
+      contract_months: v.contract_months,
+      salary_min_cents: v.salary_min_cents,
+      salary_max_cents: v.salary_max_cents,
+      match_fee_cents: v.match_fee_cents,
+      perks: v.perks || [],
+      created_at: v.created_at,
+      employer_name: v.employers?.company_name || 'Onbekend',
+      sector: v.employers?.sector || 'horeca',
+      city: v.employers?.address?.city || 'Utrecht'
+    }));
+    
+  } catch (err) {
+    console.error('Error fetching vacatures:', err);
+    // Fallback naar demo data bij error
+    document.getElementById('demo-banner').style.display = 'block';
+    document.getElementById('demo-banner').textContent = '⚠️ Kon vacatures niet laden uit database. Demo-data wordt getoond.';
+    usingDemo = true;
+    return DEMO_VACATURES;
+  }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderVacatures() {
+  const container = document.getElementById('vacatures-container');
+  const filtered = currentSector === 'all'
+    ? allVacatures
+    : allVacatures.filter(v => v.sector === currentSector);
+  
+  // Update count
+  const count = filtered.length;
+  document.getElementById('results-count').textContent = 
+    count === 0 ? 'Geen resultaten' : `${count} ${count === 1 ? 'vacature' : 'vacatures'}`;
+  
+  // Empty state
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <h3>Geen vacatures gevonden</h3>
+        <p>${currentSector === 'all' 
+          ? 'Er staan momenteel geen vacatures online.' 
+          : `Geen vacatures in ${sectorLabels[currentSector]}. Probeer een andere sector.`}</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // Grid
+  const cards = filtered.map(v => {
+    const ref = formatReferral(v.match_fee_cents, v.contract_months);
+    
+    return `
+    <article class="vacature-card" onclick="window.location.href='https://app.klok.works/signup?role=employee&vacancy=${v.id}'">
+      <div class="vacature-head">
+        <div>
+          <div class="company">${v.employer_name} · ${v.city}</div>
+        </div>
+        <span class="sector-badge">${sectorLabels[v.sector] || v.sector}</span>
+      </div>
+      
+      <h2 class="vacature-title">${v.title}</h2>
+      
+      <div class="vacature-meta">
+        <div class="meta-item salary">${formatSalary(v.salary_min_cents, v.salary_max_cents)}</div>
+        <div class="meta-item">⏱ ${formatHoursWeek(v.hours_per_week)}</div>
+        <div class="meta-item">📅 ${formatContract(v.contract_months)}</div>
+      </div>
+      
+      ${ref ? `
+        <div class="referral-block ${ref.isPremie ? 'premie' : ''}">
+          <div class="referral-label">
+            ${ref.isPremie ? '⭐ AANBRENG-PREMIE' : '🎁 AANBRENG-BONUS'}
+          </div>
+          <div class="referral-amount">€${ref.total} totaal</div>
+          <div class="referral-formula">€${ref.perMonth}/mnd × ${ref.months} mnd contract</div>
+        </div>
+      ` : ''}
+      
+      ${v.perks && v.perks.length > 0 ? `
+        <div class="vacature-perks">
+          ${v.perks.slice(0, 3).map(p => `<span class="perk-pill">${p}</span>`).join('')}
+        </div>
+      ` : ''}
+      
+      <div class="vacature-foot">
+        <span class="posted-at">${formatPostedAt(v.created_at)}</span>
+        <button class="apply-btn">Solliciteer →</button>
+      </div>
+    </article>
+  `;
+  }).join('');
+  
+  container.innerHTML = `
+    <aside class="explainer">
+      <div class="explainer-icon">🎁</div>
+      <div class="explainer-text">
+        <div class="explainer-eyebrow">— AANBRENG-BONUS</div>
+        <h3>Verdien <em>levenslang</em> mee — ook zonder zelf te werken.</h3>
+        <p>Breng iemand aan op een vaste vacature en je krijgt een maandelijkse bonus zolang het contract loopt. Per vacature zie je de exacte bonus per maand × contractlooptijd. Hoe schaarser het profiel, hoe hoger de premie.</p>
+      </div>
+    </aside>
+    <div class="vacatures-grid">${cards}</div>
+  `;
+}
+
+// ============================================================
+// FILTERS
+// ============================================================
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    currentSector = pill.dataset.sector;
+    renderVacatures();
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+(async () => {
+  allVacatures = await fetchVacatures();
+  renderVacatures();
+})();
+</script>
+
+</body>
+</html>

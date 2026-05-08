@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Voor werkgevers — KLOK Works. Slimmer dan een uitzendbureau, eerlijker geprijsd.">
+<title>Voor werkgevers — KLOK Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.price-card-large { background: var(--paper); padding: 48px; border: 1px solid var(--stone-200); }
+@media (max-width: 768px) { .price-card-large { padding: 32px 24px; } }
+.price-allin { font-family: 'Fraunces', serif; font-size: 88px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; }
+@media (max-width: 768px) { .price-allin { font-size: 56px; } }
+.price-breakdown { background: var(--cream); padding: 24px; border: 1px solid var(--stone-200); margin-top: 24px; }
+.price-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+.price-row + .price-row { border-top: 1px solid var(--stone-200); }
+.price-row .label { color: var(--stone-700); }
+.price-row .value { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.calc-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--stone-300); outline: none; border-radius: 2px; }
+.calc-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; background: var(--ink); border-radius: 50%; cursor: pointer; }
+.calc-slider::-moz-range-thumb { width: 16px; height: 16px; background: var(--ink); border-radius: 50%; cursor: pointer; border: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="werknemers.html">Voor werknemers</a>
+      <a href="werkgevers.html">Voor werkgevers</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="aanbrengen.html">Aanbrengen</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="inloggen.html" class="btn btn-ghost">Inloggen</a>
+      <a href="#contact" class="btn btn-primary">Demo aanvragen</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="werknemers.html">Voor werknemers</a>
+  <a href="werkgevers.html">Voor werkgevers</a>
+  <a href="vacatures.html">Vacatures</a>
+  <a href="aanbrengen.html">Aanbrengen</a>
+  <a href="over-ons.html">Over ons</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<header style="background: var(--ink); color: var(--paper); padding: 100px 0 80px; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: 50%; right: -150px; width: 500px; height: 500px; background: var(--lime); border-radius: 50%; opacity: 0.08; filter: blur(120px); transform: translateY(-50%);"></div>
+  
+  <div class="container" style="position: relative; z-index: 2;">
+    <span class="eyebrow" style="color: var(--lime-dark, #B8DD24);">— VOOR WERKGEVERS</span>
+    <h1 class="display section-title mt-2" style="font-size: clamp(40px, 7vw, 80px); color: var(--paper); line-height: 0.96;">
+      Werk regelen<br>
+      <em style="font-style: italic; color: var(--lime);">zonder tussenpersoon.</em>
+    </h1>
+    <p class="section-lead mt-3" style="color: var(--stone-300, #D6D3D1); max-width: 640px;">
+      Plaats shifts en vacatures direct op KLOK. Bouw je eigen pool van betrouwbare werknemers. Bespaar tot 49% vergeleken met traditionele uitzendbureaus.
+    </p>
+    
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <a href="https://app.klok.works/signup?role=employer" class="btn btn-large" style="background: var(--lime); color: var(--ink); padding: 14px 28px; border-radius: 8px; font-weight: 600;">Begin gratis →</a>
+      <a href="#prijzen" class="btn btn-large" style="background: transparent; color: var(--paper); padding: 14px 28px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.2); font-weight: 600;">Bekijk prijzen</a>
+    </div>
+
+    <div class="grid-4 mt-5" style="gap: 24px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); max-width: 800px;">
+      <div>
+        <div class="serif" style="font-size: 36px; font-weight: 500; color: var(--lime); letter-spacing: -0.02em; line-height: 1;">11,5%</div>
+        <div class="eyebrow mt-2" style="color: var(--stone-500); font-size: 10px;">Platformfee · vs 30-40% UZB</div>
+      </div>
+      <div>
+        <div class="serif" style="font-size: 36px; font-weight: 500; color: var(--lime); letter-spacing: -0.02em; line-height: 1;">42 min</div>
+        <div class="eyebrow mt-2" style="color: var(--stone-500); font-size: 10px;">Tijd-tot-match · gemiddeld</div>
+      </div>
+      <div>
+        <div class="serif" style="font-size: 36px; font-weight: 500; color: var(--lime); letter-spacing: -0.02em; line-height: 1;">€0</div>
+        <div class="eyebrow mt-2" style="color: var(--stone-500); font-size: 10px;">Eerste 30 dagen · gratis trial</div>
+      </div>
+      <div>
+        <div class="serif" style="font-size: 36px; font-weight: 500; color: var(--lime); letter-spacing: -0.02em; line-height: 1;">100%</div>
+        <div class="eyebrow mt-2" style="color: var(--stone-500); font-size: 10px;">Transparant · geen kleine letters</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+<section id="prijzen">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Transparante prijzen</span>
+      <h2 class="section-title">Wat het kost.<br><em>Zonder verrassingen.</em></h2>
+      <p class="section-lead">Wij zijn een marktplaats. Onze contract-partners regelen het loonadministratieve deel. Hieronder zie je de all-in prijs én de exacte breakdown — radicale transparantie.</p>
+    </div>
+    
+    <div class="price-card-large reveal">
+      <div class="grid-2" style="gap: 48px; align-items: start;">
+        <div>
+          <span class="eyebrow">— Shifts (flex-werk)</span>
+          <div class="price-allin mt-2" style="color: var(--ink);">€ 19,72<span style="font-size: 0.3em; color: var(--stone-500);"> /uur</span></div>
+          <p style="font-size: 14px; color: var(--stone-500); margin-top: 8px;">All-in tarief bij zelf-aanmelding. Mét aanbrenger: € 20,72/uur (€1 referral-bonus).</p>
+          <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2; color: var(--stone-700); margin-top: 24px;">
+            <li>✓ Bruto loon werknemer (cao-conform)</li>
+            <li>✓ Werkgeverslasten (cao, pensioen, vakantiegeld)</li>
+            <li>✓ KLOK platformfee (11,5%)</li>
+            <li>✓ + €1/uur referral als werknemer aanbrenger heeft</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-breakdown">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--stone-500); margin-bottom: 12px;">BREAKDOWN PER UUR</div>
+            <div class="price-row">
+              <span class="label">Bruto loon werknemer (cao)</span>
+              <span class="value">€ 14,50</span>
+            </div>
+            <div class="price-row">
+              <span class="label">Werkgeverslasten (~22%)</span>
+              <span class="value">€ 3,19</span>
+            </div>
+            <div class="price-row">
+              <span class="label">Subtotaal werkgeverskosten</span>
+              <span class="value">€ 17,69</span>
+            </div>
+            <div class="price-row">
+              <span class="label" style="color: var(--ink);">KLOK platformfee (11,5%)</span>
+              <span class="value" style="color: var(--ink);">€ 2,03</span>
+            </div>
+            <div class="price-row" style="background: var(--lime); padding: 12px; margin: 4px -24px; padding-left: 24px; padding-right: 24px;">
+              <span class="label" style="color: var(--ink); font-weight: 600;">Subtotaal (zelf-aanmelding)</span>
+              <span class="value" style="color: var(--ink); font-weight: 700;">€ 19,72</span>
+            </div>
+            <div class="price-row" style="margin-top: 8px;">
+              <span class="label" style="color: var(--stone-500);">+ Referral-fee (mét aanbrenger)</span>
+              <span class="value" style="color: var(--stone-500);">€ 1,00</span>
+            </div>
+            <div class="price-row" style="background: var(--ink); color: var(--paper); padding: 12px; margin: 4px -24px -24px; padding-left: 24px; padding-right: 24px;">
+              <span class="label" style="color: var(--paper); font-weight: 600;">Totaal mét aanbrenger</span>
+              <span class="value" style="color: var(--lime); font-weight: 700;">€ 20,72</span>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--stone-500); margin-top: 12px; line-height: 1.5;">
+            Loon en werkgeverslasten lopen via gekozen contract-partner. KLOK fee komt apart op factuur. Referral-fee alleen als werknemer een aanbrenger heeft.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid-2 mt-4" style="gap: 16px;">
+      <div class="price-card-large reveal" style="background: var(--ink); color: var(--paper); border-color: var(--ink);">
+        <span class="eyebrow lime">— Vacatures · Listing</span>
+        <div class="price-allin mt-2" style="color: var(--paper);">€ 350<span style="font-size: 0.3em; color: var(--stone-300);"> /4w</span></div>
+        <p style="font-size: 14px; color: var(--stone-300); margin-top: 8px;">Per vacature die je online plaatst, zolang die actief staat. Ex BTW.</p>
+        <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2; color: var(--stone-300); margin-top: 24px;">
+          <li>✓ Toegang tot werknemer-pool</li>
+          <li>✓ Match-suggesties uit pool</li>
+          <li>✓ Onbeperkt sollicitanten ontvangen</li>
+          <li>✓ Per 4 weken via incasso, opzegbaar</li>
+          <li>✓ 30 dagen re-match garantie</li>
+        </ul>
+      </div>
+      
+      <div class="price-card-large reveal reveal-delay-1" style="background: var(--lime); border-color: var(--lime);">
+        <span class="eyebrow">— Vacatures · Match</span>
+        <div class="price-allin mt-2" style="color: var(--ink);">vanaf € 100<span style="font-size: 0.3em; color: var(--stone-700);"> /maand</span></div>
+        <p style="font-size: 14px; color: var(--stone-700); margin-top: 8px;">Per maand contract bij succesvolle match. Vooraf betaald. Bedrag mag je verhogen voor schaarse profielen. Ex BTW.</p>
+        <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2; color: var(--stone-700); margin-top: 24px;">
+          <li>✓ 8-mnd contract = vanaf € 800</li>
+          <li>✓ 12-mnd contract = vanaf € 1.200</li>
+          <li>✓ 100% naar de aanbrenger</li>
+          <li>✓ Vrij te verhogen als bonus</li>
+          <li>✓ Gratis re-match &lt; 30 dagen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Wat krijg je voor 11,5%</span>
+      <h2 class="section-title">Goedkoper.<br>Sneller. <em>Schoner.</em></h2>
+    </div>
+    
+    <div class="grid-3 reveal">
+      <div class="card">
+        <span class="card-num">01</span>
+        <h3 class="card-title">11,5% i.p.v. 30%</h3>
+        <p class="card-text">Andere bureaus rekenen 25-30% marge. Wij 11,5%. Tussen € 1,00 en € 2,50 per uur die in jouw zak blijft i.p.v. die van een uitzendbureau.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">02</span>
+        <h3 class="card-title">Cao automatisch</h3>
+        <p class="card-text">Onze contract-partners regelen cao-loon, vakantiegeld en pensioenopbouw automatisch — volledig conform Nederlandse wet- en regelgeving.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">03</span>
+        <h3 class="card-title">Geen werknemer-administratie</h3>
+        <p class="card-text">KLOK is geen werkgever, contract-partner is. Geen contracten, geen ziekteverzuim-administratie, geen ontslagrecht.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">04</span>
+        <h3 class="card-title">Live status</h3>
+        <p class="card-text">Zie in real-time wie aan het werk is, hoe laat shifts beginnen, wie nog te bevestigen is — alles in één dashboard.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">05</span>
+        <h3 class="card-title">Snelle invulling</h3>
+        <p class="card-text">Last-minute uitval? Plaats opnieuw, gemiddeld binnen 1u ingevuld door een werknemer uit jouw vertrouwde KLOK-pool.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">06</span>
+        <h3 class="card-title">Eén factuur per maand</h3>
+        <p class="card-text">Alle gewerkte uren, KLOK-platformfee, met dagelijkse breakdown indien gewenst, op te halen in Excel, Twinfield, e-Boekhouden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Reken zelf na</span>
+      <h2 class="section-title">Hoeveel scheelt<br><em>het écht?</em></h2>
+      <p class="section-lead">Vul je situatie in. We laten zien wat je via een uitzendbureau kwijt bent versus wat het via KLOK zou kosten.</p>
+    </div>
+    
+    <div class="card card-cream reveal" style="padding: 48px;">
+      <div class="grid-2" style="gap: 48px;">
+        <div>
+          <div class="form-group mb-3">
+            <label class="form-label">Aantal flex-medewerkers</label>
+            <input type="range" class="calc-slider" data-calc-input="people" min="1" max="50" value="5" style="margin: 8px 0;">
+            <div class="flex" style="justify-content: space-between; font-size: 12px; color: var(--stone-500); font-family: 'JetBrains Mono', monospace;">
+              <span>1</span>
+              <span data-calc-display="people" style="color: var(--ink); font-weight: 600;">5 medewerkers</span>
+              <span>50</span>
+            </div>
+          </div>
+          
+          <div class="form-group mb-3">
+            <label class="form-label">Gem. uren per week per persoon</label>
+            <input type="range" class="calc-slider" data-calc-input="hrs" min="4" max="40" value="24" style="margin: 8px 0;">
+            <div class="flex" style="justify-content: space-between; font-size: 12px; color: var(--stone-500); font-family: 'JetBrains Mono', monospace;">
+              <span>4u</span>
+              <span data-calc-display="hrs" style="color: var(--ink); font-weight: 600;">24 uur</span>
+              <span>40u</span>
+            </div>
+          </div>
+          
+          <div class="form-group mb-3">
+            <label class="form-label">Gem. bruto uurloon</label>
+            <input type="range" class="calc-slider" data-calc-input="rate" min="12" max="25" value="14.50" step="0.50" style="margin: 8px 0;">
+            <div class="flex" style="justify-content: space-between; font-size: 12px; color: var(--stone-500); font-family: 'JetBrains Mono', monospace;">
+              <span>€ 12</span>
+              <span data-calc-display="rate" style="color: var(--ink); font-weight: 600;">€ 14,50</span>
+              <span>€ 25</span>
+            </div>
+          </div>
+          
+          <p style="font-size: 12px; color: var(--stone-500); margin-top: 16px;">Berekening op basis van 52 werkweken, 22% werkgeverslasten, vergeleken met 30% bureau-marge.</p>
+        </div>
+        
+        <div>
+          <div class="card" style="background: var(--paper);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--stone-500);">VIA UITZENDBUREAU PER JAAR</div>
+            <div class="serif" style="font-size: 36px; font-weight: 500; margin-top: 8px;" data-calc-output="bureau">€ 119.974</div>
+          </div>
+          
+          <div class="card mt-2" style="background: var(--lime);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink);">VIA KLOK PER JAAR</div>
+            <div class="serif" style="font-size: 36px; font-weight: 500; margin-top: 8px;" data-calc-output="klok">€ 102.792</div>
+          </div>
+          
+          <div class="card mt-2" style="background: var(--ink); color: var(--paper);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--lime);">JE BESPAART PER JAAR</div>
+            <div class="serif" style="font-size: 36px; font-weight: 500; margin-top: 8px; color: var(--lime);" data-calc-output="savings">€ 17.182</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">— Integraties</span>
+      <h2 class="section-title">Werkt met wat<br><em>jullie al gebruiken.</em></h2>
+    </div>
+    
+    <div class="grid-4 reveal">
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Exact</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Online & Globe export</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Twinfield</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Boeking-export</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">e-Boekhouden</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Direct factureren</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Untill</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Voor horeca</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Lightspeed</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">POS koppeling</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Eitje</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Roostersoftware</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">Nmbrs</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Loonadministratie</p>
+      </div>
+      <div class="card text-center">
+        <div class="serif" style="font-size: 28px; font-weight: 500;">+ API</div>
+        <p style="font-size: 11px; color: var(--stone-500); margin-top: 4px;">Open REST API</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--ink); color: var(--paper);">
+  <div class="container">
+    <div class="grid-2" style="gap: 64px; align-items: center;">
+      <div class="reveal">
+        <span class="eyebrow lime">— Vraag een demo aan</span>
+        <h2 class="section-title mt-2" style="color: var(--paper);">15 minuten,<br><em style="color: var(--lime);">geen verplichting.</em></h2>
+        <p class="section-lead" style="color: var(--stone-300);">We laten je zien hoe KLOK werkt voor jouw type bedrijf, en rekenen samen jouw besparing uit.</p>
+        
+        <div style="margin-top: 32px;">
+          <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+            <div style="width: 24px; height: 24px; background: var(--lime); display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 700; flex-shrink: 0;">✓</div>
+            <span style="font-size: 14px; color: var(--paper);">Live demo van platform en dashboard</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+            <div style="width: 24px; height: 24px; background: var(--lime); display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 700; flex-shrink: 0;">✓</div>
+            <span style="font-size: 14px; color: var(--paper);">Berekening van jouw exacte besparing</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <div style="width: 24px; height: 24px; background: var(--lime); display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 700; flex-shrink: 0;">✓</div>
+            <span style="font-size: 14px; color: var(--paper);">Antwoorden op al je vragen over partners</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="reveal reveal-delay-1">
+        <form class="form" style="background: rgba(255,255,255,0.03); padding: 32px; border: 1px solid rgba(255,255,255,0.1);" onsubmit="handleDemoSubmit(event)">
+          <div class="grid-2 mb-3">
+            <div class="form-group">
+              <label class="form-label" style="color: var(--paper);">Naam</label>
+              <input type="text" class="form-input" required style="background: var(--paper);">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="color: var(--paper);">Bedrijf</label>
+              <input type="text" class="form-input" required style="background: var(--paper);">
+            </div>
+          </div>
+          
+          <div class="form-group mb-3">
+            <label class="form-label" style="color: var(--paper);">Email</label>
+            <input type="email" class="form-input" required style="background: var(--paper);">
+          </div>
+          
+          <div class="grid-2 mb-3">
+            <div class="form-group">
+              <label class="form-label" style="color: var(--paper);">Telefoon</label>
+              <input type="tel" class="form-input" placeholder="06 ..." required style="background: var(--paper);">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="color: var(--paper);">Sector</label>
+              <select class="form-input" style="background: var(--paper);">
+                <option>Horeca</option>
+                <option>Retail</option>
+                <option>Logistiek</option>
+                <option>Bouw</option>
+                <option>Bezorging</option>
+                <option>Zorg</option>
+                <option>Anders</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group mb-3">
+            <label class="form-label" style="color: var(--paper);">Aantal flex-medewerkers (gem.)</label>
+            <input type="text" class="form-input" placeholder="Bijv. 5-10 per week" style="background: var(--paper);">
+          </div>
+          
+          <button type="submit" class="btn btn-lime btn-large" style="width: 100%;">Demo aanvragen →</button>
+          <p style="margin-top: 12px; color: var(--stone-300); font-size: 12px; text-align: center;">We nemen binnen één werkdag contact met je op.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-mark">KLOK<span class="dot"></span><br><em>Works.</em></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>De marktplaats voor flex-werk</h5>
+        <p>Eén platform voor shifts en vacatures. Wij zijn een platform — geen uitzendbureau. Onze contract-partners regelen het loonadministratieve deel.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Werknemer</h5>
+        <a href="werknemers.html">Voor werknemers</a>
+        <a href="aanmelden.html">Aanmelden</a>
+      </div>
+      <div class="footer-col">
+        <h5>Werkgever</h5>
+        <a href="werkgevers.html">Voor werkgevers</a>
+        <a href="#contact">Demo aanvragen</a>
+        <a href="#prijzen">Prijzen</a>
+      </div>
+      <div class="footer-col">
+        <h5>Bedrijf</h5>
+        <a href="over-ons.html">Over ons</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 KLOK Works B.V. · KvK 12345678 · AVG-compliant</div>
+      <div class="flex gap-3">
+        <a href="#" style="color: var(--stone-500);">Privacy</a>
+        <a href="#" style="color: var(--stone-500);">Voorwaarden</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function handleDemoSubmit(e) {
+  e.preventDefault();
+  alert('Bedankt! We nemen binnen één werkdag contact met je op.');
+  e.target.reset();
+}
+
+(function() {
+  const peopleInput = document.querySelector('[data-calc-input="people"]');
+  const hrsInput = document.querySelector('[data-calc-input="hrs"]');
+  const rateInput = document.querySelector('[data-calc-input="rate"]');
+  if (!peopleInput) return;
+  
+  const peopleDisp = document.querySelector('[data-calc-display="people"]');
+  const hrsDisp = document.querySelector('[data-calc-display="hrs"]');
+  const rateDisp = document.querySelector('[data-calc-display="rate"]');
+  
+  const bureauOut = document.querySelector('[data-calc-output="bureau"]');
+  const klokOut = document.querySelector('[data-calc-output="klok"]');
+  const savingsOut = document.querySelector('[data-calc-output="savings"]');
+  
+  function update() {
+    const people = parseInt(peopleInput.value);
+    const hrs = parseInt(hrsInput.value);
+    const rate = parseFloat(rateInput.value);
+    
+    peopleDisp.textContent = people + ' medewerkers';
+    hrsDisp.textContent = hrs + ' uur';
+    rateDisp.textContent = '€ ' + rate.toFixed(2).replace('.', ',');
+    
+    const totalHours = people * hrs * 52;
+    const grossWage = totalHours * rate;
+    const employerCharges = grossWage * 0.22;
+    const baseEmployerCost = grossWage + employerCharges;
+    
+    const bureauCost = baseEmployerCost * 1.30;
+    const klokCost = baseEmployerCost * 1.115;
+    const savings = bureauCost - klokCost;
+    
+    bureauOut.textContent = '€ ' + Math.round(bureauCost).toLocaleString('nl-NL');
+    klokOut.textContent = '€ ' + Math.round(klokCost).toLocaleString('nl-NL');
+    savingsOut.textContent = '€ ' + Math.round(savings).toLocaleString('nl-NL');
+  }
+  
+  peopleInput.addEventListener('input', update);
+  hrsInput.addEventListener('input', update);
+  rateInput.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meld je aan bij KLOK Works.">
+<title>Aanmelden — KLOK Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.signup-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+@media (max-width: 900px) { .signup-grid { grid-template-columns: 1fr; min-height: auto; } }
+.signup-form { padding: 80px 64px; }
+.signup-side { background: var(--ink); color: var(--paper); padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 768px) { .signup-form, .signup-side { padding: 48px 24px; } }
+.progress-bar { display: flex; gap: 4px; margin-bottom: 32px; }
+.progress-step { flex: 1; height: 3px; background: var(--stone-200); border-radius: 2px; transition: background 0.3s; }
+.progress-step.active { background: var(--ink); }
+.benefit { display: flex; gap: 16px; margin-bottom: 24px; }
+.benefit-num { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--lime); font-size: 14px; min-width: 24px; }
+.benefit-content h4 { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; margin: 0 0 4px; color: var(--paper); }
+.benefit-content p { font-size: 13px; color: var(--stone-300); line-height: 1.5; margin: 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav" style="background: var(--paper);">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">KLOK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="werknemers.html">Voor werknemers</a>
+      <a href="werkgevers.html">Voor werkgevers</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="aanbrengen.html">Aanbrengen</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="inloggen.html" class="btn btn-ghost">Inloggen</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="signup-grid">
+  <div class="signup-form">
+    <span class="eyebrow">— Aanmelden · 8 min</span>
+    <h1 class="serif" style="font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin: 12px 0 16px;">Welkom<br>bij <em>KLOK.</em></h1>
+    <p class="lead" style="margin-bottom: 32px;">Vul je gegevens in. We sturen je een download-link en helpen met de rest in de app.</p>
+    
+    <div class="progress-bar">
+      <div class="progress-step active"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+    
+    <form class="form" id="signupForm" onsubmit="handleSubmit(event)">
+      <div class="grid-2 mb-3">
+        <div class="form-group">
+          <label class="form-label">Voornaam</label>
+          <input type="text" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Achternaam</label>
+          <input type="text" class="form-input" required>
+        </div>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" required>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="form-label">Telefoon</label>
+        <input type="tel" class="form-input" placeholder="06 ..." required>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="form-label">Stad</label>
+        <select class="form-input">
+          <option>Utrecht</option>
+          <option>Andere stad (op wachtlijst)</option>
+        </select>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label class="form-label" style="margin-bottom: 12px;">Type werk dat je zoekt</label>
+        <label style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--stone-200); margin-bottom: 8px; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 12px;" checked> Shifts (losse diensten met contract via partner)
+        </label>
+        <label style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--stone-200); cursor: pointer;">
+          <input type="checkbox" style="margin-right: 12px;"> Vacatures (vast werk)
+        </label>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label style="display: flex; align-items: flex-start; cursor: pointer; font-size: 13px;">
+          <input type="checkbox" style="margin: 4px 12px 0 0;" required>
+          <span>Ik ga akkoord met de <a href="#" style="color: var(--ink); text-decoration: underline;">algemene voorwaarden</a> en het <a href="#" style="color: var(--ink); text-decoration: underline;">privacybeleid</a></span>
+        </label>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Volgende stap →</button>
+      <p style="margin-top: 16px; color: var(--stone-500); font-size: 12px; text-align: center;">Je kunt de app daarna downloaden en je profiel afmaken.</p>
+    </form>
+  </div>
+  
+  <div class="signup-side">
+    <span class="eyebrow lime">— Wat krijg je?</span>
+    <h2 class="serif" style="font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin: 12px 0 32px; color: var(--paper);">5 dingen die je<br><em style="color: var(--lime);">direct hebt.</em></h2>
+    
+    <div class="benefit">
+      <div class="benefit-num">01</div>
+      <div class="benefit-content">
+        <h4>Twee soorten werk in één app</h4>
+        <p>Shifts en Vacatures. Geen verschillende apps voor verschillende soorten werk.</p>
+      </div>
+    </div>
+    
+    <div class="benefit">
+      <div class="benefit-num">02</div>
+      <div class="benefit-content">
+        <h4>€ 1 per uur per aangebrachte vriend</h4>
+        <p>Passief. Levenslang zolang ze actief zijn.</p>
+      </div>
+    </div>
+    
+    <div class="benefit">
+      <div class="benefit-num">03</div>
+      <div class="benefit-content">
+        <h4>Werkgever kiest contract-partner</h4>
+        <p>Voor Shifts en Vacatures regelt de gekozen partner contract en loon. KLOK is alleen marktplaats.</p>
+      </div>
+    </div>
+    
+    <div class="benefit">
+      <div class="benefit-num">04</div>
+      <div class="benefit-content">
+        <h4>Cao-bescherming</h4>
+        <p>Via partners: vakantiegeld, pensioenopbouw, ziektewet. Echt werknemerschap.</p>
+      </div>
+    </div>
+    
+    <div class="benefit">
+      <div class="benefit-num">05</div>
+      <div class="benefit-content">
+        <h4>0 euro voor jou</h4>
+        <p>Voor altijd gratis. Geen kosten, geen aftrek van loon. Werkgever betaalt platformfee.</p>
+      </div>
+    </div>
+    
+    <div style="margin-top: 32px; padding: 20px; background: rgba(217,255,62,0.08); border-left: 3px solid var(--lime);">
+      <span class="eyebrow lime" style="margin-bottom: 8px; display: block;">RECENT GELANCEERD</span>
+      <p style="font-size: 13px; color: var(--paper); margin: 0;">KLOK is recent gelanceerd in Utrecht. Hoe eerder je instapt, hoe groter je voorsprong op het netwerk.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  alert('Bedankt! We sturen je binnen 5 minuten een email met de download-link.');
+}
+</script>
+</body>
+</html>
